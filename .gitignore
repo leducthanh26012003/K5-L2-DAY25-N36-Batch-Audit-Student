@@ -36,3 +36,7 @@ coach_*
 !/ket-qua/present.pdf
 !/ket-qua/verdict_revised.json
 *.enc
+
+# Mật khẩu và công cụ trên máy cá nhân, không đưa lên fork public.
+/PASSWORD.txt
+/ClaudeKeyTool.cmd
