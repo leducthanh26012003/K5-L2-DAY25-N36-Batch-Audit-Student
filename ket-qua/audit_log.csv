@@ -1,0 +1,8 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo3,s03f14,p19,Car,2,P3,Y,OK,,box,N,CVAT #51; xác nhận lo3 L-NONE: box đúng không sửa
+lo3,s04f59,p9,Cyclist,2,P3,Y,E7,chinh,box,Y,CVAT #107; tâm lệch 0.32 m; sửa dx -0.32 dl -0.23
+lo3,s03f14,moi-184,Truck,2,P3,Y,E5,nang,box,Y,CVAT #184; thiếu box Truck cách xe 12.4 m; đã thêm
+lo3,s04f59,moi-185,Cyclist,2,P3,Y,E5,nang,box,Y,CVAT #185; thiếu box Cyclist cách xe 14.9 m; đã thêm
+lo3,s04f59,moi-186,Cyclist,2,P3,Y,E5,nang,box,Y,CVAT #186; thiếu box Cyclist cách xe 14.0 m; đã thêm
+lo3,s03f45,p20,Car,3,P4,Y,E6,nang,box,Y,CVAT #77; P4 xác minh vòng 3; box Car 40.1 m không còn trong bản xuất task 10 (đã xóa)
+lo3,s03f45,p22,Car,3,P4,Y,E6,nang,box,Y,CVAT #79; P4 xác minh vòng 3; box Car 39.4 m không còn trong bản xuất task 10 (đã xóa)
