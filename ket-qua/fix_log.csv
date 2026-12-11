@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo4,class,Car,scale_l;scale_w;scale_h (--keep-base),1.16;1.16;1.16,"batch_rule_size: Car lo4 trung vị 3.54x1.49x1.27 m = 0.877/0.856/0.852 lần các lô khác (4.04x1.74x1.50); 0% box trong Bảng 4.3 so với 57% ở lô khác; đáy-mặt đất +0.09 m giống lô khác nên giữ đáy",135,"Car 3.54x1.49x1.27 m; trong Bảng 4.3 0%; cờ L-SIZE","Car 4.11x1.72x1.48 m; trong Bảng 4.3 53%; hết cờ L-SIZE",

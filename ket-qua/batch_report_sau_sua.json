@@ -1,0 +1,189 @@
+[
+  {
+    "lot": "lo1",
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "car_n": 122,
+      "car_vector": [
+        -0.424,
+        0.177
+      ],
+      "car_vector_cac_lo_khac": [
+        -0.156,
+        -0.11
+      ],
+      "car_lech": 0.392,
+      "cyclist_n": 69,
+      "cyclist_vector": [
+        -0.167,
+        0.306
+      ],
+      "cyclist_vector_cac_lo_khac": [
+        0.028,
+        0.039
+      ],
+      "cyclist_lech": 0.331,
+      "dx_dy_goi_y": [
+        -0.231,
+        0.277
+      ],
+      "class_vuot_nguong": [
+        "Car",
+        "Cyclist"
+      ]
+    },
+    "rule": "batch_rule_xy"
+  },
+  {
+    "lot": "lo2",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "car_E2": 0.115,
+      "car_E2_cac_lo_khac": 0.293,
+      "car_E3": 0.016,
+      "car_E3_cac_lo_khac": 0.007,
+      "car_E6": 0.0,
+      "car_E6_cac_lo_khac": 0.062,
+      "truck_E2": 0.125,
+      "truck_E2_cac_lo_khac": null,
+      "truck_E3": 0.0,
+      "truck_E3_cac_lo_khac": null,
+      "truck_E6": 0.0,
+      "truck_E6_cac_lo_khac": null,
+      "cyclist_E2": 0.167,
+      "cyclist_E2_cac_lo_khac": 0.467,
+      "cyclist_E3": 0.267,
+      "cyclist_E3_cac_lo_khac": 0.0,
+      "class_canh_bao": [
+        "Cyclist:E3"
+      ],
+      "cyclist_E6": 0.0,
+      "cyclist_E6_cac_lo_khac": 0.0,
+      "pedestrian_E2": 0.154,
+      "pedestrian_E2_cac_lo_khac": 0.628,
+      "pedestrian_E3": 0.0,
+      "pedestrian_E3_cac_lo_khac": 0.206,
+      "pedestrian_E6": 0.077,
+      "pedestrian_E6_cac_lo_khac": 0.111
+    },
+    "rule": "batch_rule_ecode"
+  },
+  {
+    "lot": "lo3",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo4",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {}
+  },
+  {
+    "lot": "lo5",
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "car_E2": 0.293,
+      "car_E2_cac_lo_khac": 0.289,
+      "car_E3": 0.0,
+      "car_E3_cac_lo_khac": 0.007,
+      "car_E6": 0.081,
+      "car_E6_cac_lo_khac": 0.029,
+      "cyclist_E2": 0.367,
+      "cyclist_E2_cac_lo_khac": 0.467,
+      "cyclist_E3": 0.0,
+      "cyclist_E3_cac_lo_khac": 0.0,
+      "cyclist_E6": 0.0,
+      "cyclist_E6_cac_lo_khac": 0.0,
+      "pedestrian_E2": 0.7,
+      "pedestrian_E2_cac_lo_khac": 0.355,
+      "pedestrian_E3": 0.3,
+      "pedestrian_E3_cac_lo_khac": 0.056,
+      "class_canh_bao": [
+        "Pedestrian:E3"
+      ],
+      "pedestrian_E6": 0.0,
+      "pedestrian_E6_cac_lo_khac": 0.15
+    },
+    "rule": "batch_rule_ecode"
+  },
+  {
+    "lot": "lo5",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "car_n": 114,
+      "car_day_tru_mat_dat": 0.143,
+      "car_cac_lo_khac": 0.079,
+      "median_base_car": -1.62,
+      "car_day_tham_chieu": -1.74,
+      "cyclist_n": 49,
+      "cyclist_day_tru_mat_dat": 0.026,
+      "cyclist_cac_lo_khac": 0.209,
+      "median_base_cyclist": -1.583,
+      "cyclist_day_tham_chieu": -1.56,
+      "pedestrian_n": 10,
+      "pedestrian_day_tru_mat_dat": 0.494,
+      "pedestrian_cac_lo_khac": 0.147,
+      "median_base_pedestrian": -1.333,
+      "pedestrian_day_tham_chieu": -1.46,
+      "pedestrian_dz_goi_y": -0.347,
+      "class_canh_bao": [
+        "Pedestrian"
+      ]
+    },
+    "rule": "batch_rule_base"
+  },
+  {
+    "lot": "lo6",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "car_E2": 0.711,
+      "car_E2_cac_lo_khac": 0.289,
+      "class_canh_bao": [
+        "Car:E2"
+      ],
+      "car_E3": 0.0,
+      "car_E3_cac_lo_khac": 0.007,
+      "car_E6": 0.062,
+      "car_E6_cac_lo_khac": 0.029,
+      "cyclist_E2": 0.678,
+      "cyclist_E2_cac_lo_khac": 0.395,
+      "cyclist_E3": 0.0,
+      "cyclist_E3_cac_lo_khac": 0.0,
+      "cyclist_E6": 0.0,
+      "cyclist_E6_cac_lo_khac": 0.0
+    },
+    "rule": "batch_rule_ecode"
+  },
+  {
+    "lot": "lo6",
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "car_n": 117,
+      "car_day_tru_mat_dat": 0.518,
+      "car_cac_lo_khac": 0.079,
+      "median_base_car": -1.23,
+      "car_day_tham_chieu": -1.74,
+      "car_dz_goi_y": -0.439,
+      "cyclist_n": 56,
+      "cyclist_day_tru_mat_dat": 0.555,
+      "cyclist_cac_lo_khac": 0.116,
+      "median_base_cyclist": -0.89,
+      "cyclist_day_tham_chieu": -1.56,
+      "cyclist_dz_goi_y": -0.439,
+      "it_mau_pedestrian": 5,
+      "class_canh_bao": [
+        "Car",
+        "Cyclist"
+      ]
+    },
+    "rule": "batch_rule_base"
+  }
+]
