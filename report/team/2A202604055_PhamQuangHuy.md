@@ -30,4 +30,4 @@ Bản cuối của lo5 là pre-label gốc; không nộp `lo5_fixed.json`. Quy�
 
 ## Hỗ trợ AI và giới hạn
 
-AI (Claude) hỗ trợ đọc dữ liệu lo5, tính các chỉ số so sánh 6 lô và soạn báo cáo. Các số trong bảng đầu lấy từ `batch_report.json` và `script_note.md`, tái lập được bằng `src/batch_checks.py`; các số đo thêm (kích thước, yaw, tâm) dùng script phụ chưa nộp. `L-NONE` chỉ nói không có lỗi lặp cùng kiểu theo các luật cả lô; mẫu QC ngẫu nhiên 8 box có 5/8 là E6 (mẫu nhỏ, khoảng sai số rộng), và script không bắt được E1, E4, E5, E6. Phần xem box qua ảnh camera dùng phép chiếu mình viết, chỉ kiểm được trên hai box đã biết là đúng. Nhận định về từng box cần xác nhận trong CVAT. Không có mật khẩu trong báo cáo này.
+Hỗ trợ thao tác và hướng dẫn làm nhiệm vụ và lead giao
