@@ -28,3 +28,6 @@ lo3,s01f33,p15,Car,2,P3,Y,E4,nang,box,N,box ngẫu nhiên seed 36 (CVAT task 8 p
 lo3,s01f33,p6,Cyclist,2,P3,Y,E4,nang,box,N,box ngẫu nhiên seed 36 (CVAT task 8 pp_id 882); cách xe 35.5 m; vật không phải Cyclist - chưa xác định class đúng
 lo2,s05f28,p18,Cyclist,3,P3,Y,OK,,box,N,vòng 3 lô không sửa: box ngẫu nhiên seed 36 (mẫu 5 box; 3 box đầu dành cho vòng 2); CVAT task 9 object 129; cách xe 42.8 m
 lo2,s05f28,p16,Car,3,P3,Y,OK,,box,N,vòng 3 lô không sửa: box ngẫu nhiên seed 36 (mẫu 5 box; 3 box đầu dành cho vòng 2); CVAT task 9 object 127; cách xe 39.6 m
+lo4,s03f52,p17,Cyclist,2,P3,Y,OK,,lot,N,kiểm cờ L-Z Cyclist lo4 (CVAT task 7 pp_id 647; 14.2 m); view Side: đáy sát mặt đất dù script đo đáy-mặt đất +0.83 m
+lo4,s02f27,p1,Cyclist,2,P3,Y,E2,chinh,lot,N,kiểm cờ L-Z Cyclist lo4 (CVAT task 7 pp_id 817; 17.2 m); view Side: đáy hở rõ khoảng 0.3 m trở lên; script +0.50 m
+lo4,s04f07,p27,Cyclist,2,P3,Y,,,lot,N,kiểm cờ L-Z Cyclist lo4 (CVAT task 7 pp_id 554; 26.5 m); view Side: đáy chìm dưới mặt đường (chưa đo độ sâu) dù script +0.61 m

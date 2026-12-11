@@ -71,4 +71,6 @@ Cách rút box:
 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
--
+- thay đổi 17:25 (P3): chọn 3 box Car xác nhận lo4 theo nhiều điểm LiDAR nhất (≤ 30 m) thay vì lệch nhất, vì box Car ngắn nhất thường là xe bị che một phần, không đo được kích thước.
+- thay đổi 23:53 (P3): `batch_rule_base` đo đáy − mặt đất trên box ≤ 30 m có ≥ 20 điểm (khi class có ≥ 8 box như vậy) thay vì mọi box, vì mặt đất quanh box xa hoặc thưa điểm kém tin cậy: Cyclist lo1 trên mọi box +0,21 m nhưng trên box gần +0,48 m, và P1 mở 3/3 box thấy đáy hở ~0,4 m.
+- thay đổi 23:53 (P3): lo4 dùng thêm 3 lượt (tổng 8, vượt mức 6 của lô, lấy từ dự phòng chung) để kiểm cờ L-Z Cyclist mới của script: 1/3 hở, 1/3 sát mặt đất, 1/3 chìm, chưa đủ 2/3 nên không sửa. lo3 dùng 10 lượt cũng lấy từ dự phòng. Tổng toàn nhóm 32/40.

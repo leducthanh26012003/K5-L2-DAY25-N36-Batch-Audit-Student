@@ -114,6 +114,8 @@ def rule_points(box, ctx):
 # (nếu cả 6 lô cùng lệch thì là lỗi model, không phải lỗi cả lô).
 MIN_N = 8
 GAP_Z = 0.20          # m, |đáy box − mặt đất| và độ lệch so với các lô khác
+NEAR_RANGE = 30.0     # m, box dùng để đo đáy − mặt đất (audit_plan mục 3: box gần ≤ 30 m, ≥ 20 điểm)
+NEAR_PTS = 20
 SIZE_RATIO = 0.10     # tỉ số trung vị kích thước so với các lô khác
 TABLE_DROP = 0.25     # tỉ lệ box trong Bảng 4.3 thấp hơn các lô khác
 XY_SHIFT = 0.20       # m, vector (tâm điểm − tâm box) so với các lô khác
@@ -156,9 +158,20 @@ def class_metrics(boxes, ctx):
         m["in_table"] = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", SIZES[cls]))
                             for b in group) / len(group)
         m["base"] = statistics.median(base(b) for b in group)
-        gaps = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
-        m["n_ground"] = len(gaps)
-        m["ground_gap"] = statistics.median(gaps) if gaps else None
+        # Mặt đất quanh box xa hoặc thưa điểm kém tin cậy và kéo trung vị về 0 (lo1 Cyclist: mọi box +0,21 m,
+        # box gần +0,48 m; P1 mở 3/3 box thấy hở ~0,4 m). Dùng box gần, đủ điểm khi có ≥ MIN_N box như vậy.
+        gaps, near = [], []
+        for b in group:
+            g = ctx.ground_z(b)
+            if g is None:
+                continue
+            gaps.append(base(b) - g)
+            if math.hypot(b["x"], b["y"]) <= NEAR_RANGE and len(ctx.points_in(b)) >= NEAR_PTS:
+                near.append(base(b) - g)
+        use = near if len(near) >= MIN_N else gaps
+        m["ground_set"] = "gan" if use is near else "tat_ca"
+        m["n_ground"] = len(use)
+        m["ground_gap"] = statistics.median(use) if use else None
         vecs = []
         for b in group:
             pts = points_around(b, ctx)
@@ -233,6 +246,7 @@ def batch_rule_base(lot, ctx):
             continue
         other = peer(name, cls, "ground_gap", "n_ground")
         evidence[f"{key}_n"] = m["n_ground"]
+        evidence[f"{key}_tap_box"] = m["ground_set"]
         evidence[f"{key}_day_tru_mat_dat"] = round(m["ground_gap"], 3)
         evidence[f"{key}_cac_lo_khac"] = None if other is None else round(other, 3)
         evidence[f"median_base_{key}"] = round(m["base"], 3)
