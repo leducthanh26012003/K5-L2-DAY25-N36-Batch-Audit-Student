@@ -6,3 +6,15 @@ lo3,s04f59,moi-185,Cyclist,2,P3,Y,E5,nang,box,Y,CVAT #185; thiếu box Cyclist c
 lo3,s04f59,moi-186,Cyclist,2,P3,Y,E5,nang,box,Y,CVAT #186; thiếu box Cyclist cách xe 14.0 m; đã thêm
 lo3,s03f45,p20,Car,3,P4,Y,E6,nang,box,Y,CVAT #77; P4 xác minh vòng 3; box Car 40.1 m không còn trong bản xuất task 10 (đã xóa)
 lo3,s03f45,p22,Car,3,P4,Y,E6,nang,box,Y,CVAT #79; P4 xác minh vòng 3; box Car 39.4 m không còn trong bản xuất task 10 (đã xóa)
+lo1,s01f29,p37,Cyclist,2,P1,Y,E2,chinh,lot,Y,pp_id 339; view Side: đáy box hở ~0.4 m trên mặt đường; script base-ground +0.49
+lo1,s05f39,p24,Cyclist,2,P1,Y,E2,chinh,lot,Y,pp_id 658; view Side: đáy box hở ~0.4 m trên mặt đường; script base-ground +0.42
+lo1,s03f49,p3,Cyclist,2,P1,Y,E2,chinh,lot,Y,pp_id 231; view Side: đáy box hở ~0.4 m trên mặt đường; script base-ground +0.51
+lo1,s05f39,p38,Pedestrian,2,P1,Y,OK,,box,N,pp_id 683; đáy box nằm đúng mặt đường (script base-ground +0.02) -> không có lệch z chung cho Pedestrian
+lo1,s01f59,p17,Pedestrian,2,P1,Y,E2,chinh,box,N,pp_id 430; đáy box hở ~0.4 m (script +0.41); lỗi lẻ -> ghi phiếu lỗi; cảnh báo L-Z Pedestrian của script là nhầm (9 box lệch -0.73..+0.92 không cùng chiều)
+lo2,s01f44,p27,Car,2,P1,Y,OK,,box,N,rút ngẫu nhiên seed 36; x 37.55 y 5.60; xe thật dù chỉ 5 điểm LiDAR ở 38 m
+lo2,s01f05,p10,Car,2,P1,Y,OK,,box,N,rút ngẫu nhiên seed 36; x -37.93 y 5.26; đáy/hướng/kích thước đúng (script base-ground +0.02)
+lo2,s01f05,p4,Car,2,P1,Y,E4,chinh,box,N,rút ngẫu nhiên seed 36; x 44.59 y 14.27; là xe van nhưng gán Car; 4.60x2.49x2.58 ngoài Bảng 4.3 Car (rộng/cao) -> lỗi lẻ -> phiếu lỗi
+lo1,s01f59,p39,Cyclist,3,P1,Y,OK,,lot,N,xác minh sau sửa dz -0.38 trên task lo1-fixed; pp_id 523; đáy sát mặt đường (script base-ground +0.43 -> +0.05)
+lo1,s03f49,p42,Cyclist,3,P1,Y,OK,,lot,N,xác minh sau sửa dz -0.38 trên task lo1-fixed; pp_id 400; đáy sát mặt đường (script base-ground +0.51 -> +0.13)
+lo6,s03f57,p11,Bus,2,P5,Y,,,box,Y,Hồi cứu tối thiểu 1 lần mở để sửa tay; pp_id=CVAT-4016. ID p<n> theo JSON cuối; chưa có số lượt thực tế đầy đủ hoặc mã/mức lỗi được người kiểm xác nhận. Không phải xác minh vòng 3/QC.
+lo6,s05f41,p10,Bus,2,P5,Y,,,box,Y,Hồi cứu tối thiểu 1 lần mở để sửa tay; pp_id=CVAT-4018. ID p<n> theo JSON cuối; chưa có số lượt thực tế đầy đủ hoặc mã/mức lỗi được người kiểm xác nhận. Không phải xác minh vòng 3/QC.
