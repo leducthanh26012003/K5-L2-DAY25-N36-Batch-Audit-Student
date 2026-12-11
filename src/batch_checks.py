@@ -108,23 +108,229 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
-def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+# Nhóm 36 · ngưỡng lấy từ ket-qua/audit_plan.md, mục 2.
+# Mọi chỉ số tính theo từng class trong từng lô; class dưới MIN_N box chỉ ghi "it_mau", không cảnh báo.
+# Mỗi cảnh báo cần hai điều: vượt ngưỡng tuyệt đối VÀ lệch rõ so với trung vị các lô còn lại
+# (nếu cả 6 lô cùng lệch thì là lỗi model, không phải lỗi cả lô).
+MIN_N = 8
+GAP_Z = 0.20          # m, |đáy box − mặt đất| và độ lệch so với các lô khác
+SIZE_RATIO = 0.10     # tỉ số trung vị kích thước so với các lô khác
+TABLE_DROP = 0.25     # tỉ lệ box trong Bảng 4.3 thấp hơn các lô khác
+XY_SHIFT = 0.20       # m, vector (tâm điểm − tâm box) so với các lô khác
+MIN_PTS = 20          # số điểm tối thiểu quanh box để tính tâm điểm
+XY_MARGIN = 0.5       # m, nới khung box khi lấy điểm (box lệch thì điểm rơi ra ngoài khung gốc)
+YAW_RATE = 0.30       # tỉ lệ ngược đầu (> 135°) so với Car gần nhất trong 8 m
+YAW_EXCESS = 0.20     # cao hơn trung vị các lô khác
+MIN_PAIRS = 10        # số cặp có Car hàng xóm tối thiểu
+E_FACTOR = 2.0        # tỉ lệ cờ E gấp mấy lần các lô khác
+E_MIN_RATE = 0.20     # và ít nhất 20% box của class
+E_TYPES = {"E2": "L-Z", "E3": "L-SIZE"}
+
+_STATS = {}           # tên lô -> {class: chỉ số}; run() điền cho cả 6 lô trước khi chạy batch_rule_*
+
+
+def angle_diff(a, b):
+    d = abs(a - b) % math.tau
+    return min(d, math.tau - d)
+
+
+def points_around(box, ctx, margin=XY_MARGIN):
+    """Điểm trong khung box nới `margin` m theo dài/rộng, bỏ 0,3 m sát đáy (mặt đường) để tâm điểm không bị kéo xuống."""
+    pts, u, v = ctx.footprint(box)
+    z = pts[:, 2]
+    keep = ((u <= box["l"] / 2 + margin) & (v <= box["w"] / 2 + margin)
+            & (z > base(box) + 0.3) & (z < box["z"] + box["h"] / 2 + 0.3))
+    return pts[keep]
+
+
+def class_metrics(boxes, ctx):
+    """Chỉ số của từng class trong một lô; dùng chung cho mọi batch_rule_*."""
+    out = {}
+    for cls in SIZES:
+        group = [b for b in boxes if b["label"] == cls]
+        if not group:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+        m = {"n": len(group)}
+        for k in "lwh":
+            m[k] = statistics.median(b[k] for b in group)
+        m["in_table"] = sum(all(lo <= b[k] <= hi for k, (lo, hi) in zip("lwh", SIZES[cls]))
+                            for b in group) / len(group)
+        m["base"] = statistics.median(base(b) for b in group)
+        gaps = [base(b) - g for b in group if (g := ctx.ground_z(b)) is not None]
+        m["n_ground"] = len(gaps)
+        m["ground_gap"] = statistics.median(gaps) if gaps else None
+        vecs = []
+        for b in group:
+            pts = points_around(b, ctx)
+            if len(pts) >= MIN_PTS:
+                vecs.append((float(pts[:, 0].mean()) - b["x"], float(pts[:, 1].mean()) - b["y"]))
+        m["n_pts"] = len(vecs)
+        m["dx"] = statistics.fmean(v[0] for v in vecs) if vecs else None
+        m["dy"] = statistics.fmean(v[1] for v in vecs) if vecs else None
+        pairs = rev = 0
+        for b in group:
+            cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+            if cars:
+                near = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+                pairs += 1
+                rev += angle_diff(b["yaw"], near["yaw"]) > math.radians(135)
+        m["n_pairs"] = pairs
+        m["rev_rate"] = rev / pairs if pairs else None
+        for code, rule in (("E2", rule_base), ("E3", rule_size), ("E6", rule_points)):
+            m[f"rate_{code}"] = sum(code in rule(b, ctx) for b in group) / len(group)
+        out[cls] = m
+    return out
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def peer(name, cls, key, need="n"):
+    """Trung vị chỉ số `key` của cùng class ở các lô khác (chỉ lô có ≥ MIN_N mẫu); None nếu < 2 lô."""
+    values = [s[cls][key] for lot, s in _STATS.items() if lot != name and cls in s
+              and s[cls][key] is not None and s[cls][need] >= MIN_N]
+    return statistics.median(values) if len(values) >= 2 else None
+
+
+def _result(flag, kind, evidence):
+    return {"flag": flag, "type": kind if flag else "L-NONE", "evidence": evidence}
+
+
+def _stats(ctx, lot):
+    name = ctx.lot_dir.name
+    if name not in _STATS:          # gọi rule lẻ ngoài run()
+        _STATS[name] = class_metrics(lot, ctx)
+    return name, _STATS[name]
+
+
+def batch_rule_ecode(lot, ctx):
+    """Tỉ lệ box bị cờ E2/E3/E6 theo class, so với các lô khác. E2 -> L-Z, E3 -> L-SIZE; E6 chỉ ghi số (lỗi lẻ)."""
+    name, stats = _stats(ctx, lot)
+    evidence, kinds = {}, []
+    for cls, m in stats.items():
+        if m["n"] < MIN_N:
+            continue
+        key = cls.lower()
+        for code in ("E2", "E3", "E6"):
+            rate, other = m[f"rate_{code}"], peer(name, cls, f"rate_{code}")
+            evidence[f"{key}_{code}"] = round(rate, 3)
+            evidence[f"{key}_{code}_cac_lo_khac"] = None if other is None else round(other, 3)
+            if (code in E_TYPES and other is not None and rate >= E_MIN_RATE
+                    and rate >= E_FACTOR * max(other, 0.02)):
+                kinds.append(E_TYPES[code])
+                evidence.setdefault("class_canh_bao", []).append(f"{cls}:{code}")
+    kind = max(set(kinds), key=kinds.count) if kinds else "L-NONE"
+    return _result(bool(kinds), kind, evidence)
+
+
+def batch_rule_base(lot, ctx):
+    """L-Z: trung vị (đáy box − mặt đất quanh box) theo class, so với 0 và với các lô khác.
+
+    Không so đáy tuyệt đối với REF_BASE vì mặt đường mỗi frame cao thấp khác nhau (đáy tuyệt đối chỉ để tham khảo)."""
+    name, stats = _stats(ctx, lot)
+    evidence, flagged = {}, []
+    for cls, m in stats.items():
+        key = cls.lower()
+        if m["n_ground"] < MIN_N or m["ground_gap"] is None:
+            evidence[f"it_mau_{key}"] = m["n_ground"]
+            continue
+        other = peer(name, cls, "ground_gap", "n_ground")
+        evidence[f"{key}_n"] = m["n_ground"]
+        evidence[f"{key}_day_tru_mat_dat"] = round(m["ground_gap"], 3)
+        evidence[f"{key}_cac_lo_khac"] = None if other is None else round(other, 3)
+        evidence[f"median_base_{key}"] = round(m["base"], 3)
+        evidence[f"{key}_day_tham_chieu"] = REF_BASE[cls]
+        if abs(m["ground_gap"]) > GAP_Z and other is not None and abs(m["ground_gap"] - other) > GAP_Z:
+            flagged.append(cls)
+            evidence[f"{key}_dz_goi_y"] = round(other - m["ground_gap"], 3)
+    evidence["class_canh_bao"] = flagged
+    return _result(bool(flagged), "L-Z", evidence)
+
+
+def batch_rule_size(lot, ctx):
+    """L-SIZE: trung vị dài/rộng/cao so với cùng class ở các lô khác, kèm tỉ lệ box trong Bảng 4.3.
+
+    Co giãn cả lô làm cả ba tỉ số cùng chiều (H2); tỉ số lẫn chiều là sai số lẻ, không cảnh báo."""
+    name, stats = _stats(ctx, lot)
+    evidence, flagged = {}, []
+    for cls, m in stats.items():
+        key = cls.lower()
+        if m["n"] < MIN_N:
+            evidence[f"it_mau_{key}"] = m["n"]
+            continue
+        others = {k: peer(name, cls, k) for k in ("l", "w", "h", "in_table")}
+        if None in others.values():
+            evidence[f"{key}_khong_co_lo_de_so"] = m["n"]
+            continue
+        ratios = {k: m[k] / others[k] for k in "lwh"}
+        drop = others["in_table"] - m["in_table"]
+        evidence[f"{key}_n"] = m["n"]
+        evidence[f"{key}_lwh"] = [round(m[k], 2) for k in "lwh"]
+        evidence[f"{key}_lwh_cac_lo_khac"] = [round(others[k], 2) for k in "lwh"]
+        evidence[f"{key}_ti_so"] = [round(ratios[k], 3) for k in "lwh"]
+        evidence[f"{key}_trong_bang_4_3"] = round(m["in_table"], 2)
+        evidence[f"{key}_trong_bang_4_3_cac_lo_khac"] = round(others["in_table"], 2)
+        same_way = all(r < 1 for r in ratios.values()) or all(r > 1 for r in ratios.values())
+        evidence[f"{key}_cung_chieu"] = same_way
+        if same_way and max(abs(r - 1) for r in ratios.values()) > SIZE_RATIO and drop > TABLE_DROP:
+            flagged.append(cls)
+            evidence[f"{key}_he_so_sua_goi_y"] = round(1 / statistics.fmean(ratios.values()), 3)
+    evidence["class_canh_bao"] = flagged
+    return _result(bool(flagged), "L-SIZE", evidence)
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: vector trung bình (tâm điểm LiDAR quanh box − tâm box) so với các lô khác.
+
+    Car chỉ thấy một mặt nên vector này lệch sẵn ở mọi lô; vì vậy so hiệu với các lô khác, không so với 0.
+    Chỉ cảnh báo khi ≥ 2 class cùng lệch quá ngưỡng (một phép dịch cả lô làm lệch mọi class)."""
+    name, stats = _stats(ctx, lot)
+    evidence, flagged, deltas = {}, [], []
+    for cls, m in stats.items():
+        key = cls.lower()
+        if m["n_pts"] < MIN_N:
+            evidence[f"it_mau_{key}"] = m["n_pts"]
+            continue
+        ox, oy = peer(name, cls, "dx", "n_pts"), peer(name, cls, "dy", "n_pts")
+        if ox is None or oy is None:
+            continue
+        ddx, ddy = m["dx"] - ox, m["dy"] - oy
+        evidence[f"{key}_n"] = m["n_pts"]
+        evidence[f"{key}_vector"] = [round(m["dx"], 3), round(m["dy"], 3)]
+        evidence[f"{key}_vector_cac_lo_khac"] = [round(ox, 3), round(oy, 3)]
+        evidence[f"{key}_lech"] = round(math.hypot(ddx, ddy), 3)
+        if math.hypot(ddx, ddy) > XY_SHIFT:
+            flagged.append(cls)
+            deltas.append((ddx, ddy))
+    flag = len(flagged) >= 2
+    if flag:
+        evidence["dx_dy_goi_y"] = [round(statistics.fmean(d[0] for d in deltas), 3),
+                                   round(statistics.fmean(d[1] for d in deltas), 3)]
+    evidence["class_vuot_nguong"] = flagged
+    return _result(flag, "L-XY", evidence)
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: tỉ lệ Car/Cyclist ngược đầu > 135° so với Car gần nhất trong 8 m.
+
+    Xe ngược chiều làm tỉ lệ này ~20–40% ở lô sạch, nên phải cao hơn hẳn các lô khác. Chỉ là dấu hiệu: xem camera để xác nhận."""
+    name, stats = _stats(ctx, lot)
+    evidence, flagged = {}, []
+    for cls in ("Car", "Cyclist"):
+        m = stats.get(cls)
+        if not m:
+            continue
+        key = cls.lower()
+        if m["n_pairs"] < MIN_PAIRS:
+            evidence[f"it_mau_{key}"] = m["n_pairs"]
+            continue
+        values = [s[cls]["rev_rate"] for lot_name, s in _STATS.items() if lot_name != name and cls in s
+                  and s[cls]["n_pairs"] >= MIN_PAIRS]
+        other = statistics.median(values) if len(values) >= 2 else None
+        evidence[f"{key}_so_cap"] = m["n_pairs"]
+        evidence[f"{key}_ti_le_nguoc"] = round(m["rev_rate"], 3)
+        evidence[f"{key}_cac_lo_khac"] = None if other is None else round(other, 3)
+        if m["rev_rate"] > YAW_RATE and other is not None and m["rev_rate"] - other > YAW_EXCESS:
+            flagged.append(cls)
+    evidence["class_canh_bao"] = flagged
+    return _result(bool(flagged), "L-YAW", evidence)
 
 
 def read_lot(path):
@@ -177,9 +383,14 @@ def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
     report, flags, table = [], [], []
-    for name, (lot_dir, path) in lots.items():
+    loaded = {}
+    _STATS.clear()
+    for name, (lot_dir, path) in lots.items():   # lượt 1: chỉ số của cả 6 lô để các rule so chéo
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        loaded[name] = (boxes, ctx)
+        _STATS[name] = class_metrics(boxes, ctx)
+    for name, (boxes, ctx) in loaded.items():
         for box in boxes:
             for rule_name, rule in box_rules:
                 flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
