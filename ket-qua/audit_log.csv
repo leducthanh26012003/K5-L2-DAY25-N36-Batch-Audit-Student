@@ -18,3 +18,13 @@ lo1,s01f59,p39,Cyclist,3,P1,Y,OK,,lot,N,xác minh sau sửa dz -0.38 trên task 
 lo1,s03f49,p42,Cyclist,3,P1,Y,OK,,lot,N,xác minh sau sửa dz -0.38 trên task lo1-fixed; pp_id 400; đáy sát mặt đường (script base-ground +0.51 -> +0.13)
 lo6,s03f57,p11,Bus,2,P5,Y,,,box,Y,Hồi cứu tối thiểu 1 lần mở để sửa tay; pp_id=CVAT-4016. ID p<n> theo JSON cuối; chưa có số lượt thực tế đầy đủ hoặc mã/mức lỗi được người kiểm xác nhận. Không phải xác minh vòng 3/QC.
 lo6,s05f41,p10,Bus,2,P5,Y,,,box,Y,Hồi cứu tối thiểu 1 lần mở để sửa tay; pp_id=CVAT-4018. ID p<n> theo JSON cuối; chưa có số lượt thực tế đầy đủ hoặc mã/mức lỗi được người kiểm xác nhận. Không phải xác minh vòng 3/QC.
+lo4,s04f07,p6,Car,2,P3,Y,,,lot,Y,xác nhận L-SIZE trên bản đã sửa ×1.16 (CVAT task 7 pp_id 156); box còn nhỏ hơn đám điểm; chưa đo được có lệch > 15% không
+lo4,s04f27,p7,Car,2,P3,Y,OK,,lot,Y,xác nhận L-SIZE trên bản đã sửa ×1.16 (CVAT task 7 pp_id 405); box vừa đám điểm
+lo4,s05f09,p5,Car,2,P3,Y,,,lot,Y,xác nhận L-SIZE trên bản đã sửa ×1.16 (CVAT task 7 pp_id 419); box còn nhỏ hơn đám điểm; chưa đo được có lệch > 15% không
+lo4,s04f07,p4,Car,3,P3,Y,,,lot,Y,xác minh sau sửa ×1.16 (CVAT task 7 pp_id 977); box còn nhỏ hơn đám điểm
+lo4,s02f06,p21,Car,3,P3,Y,,,lot,Y,xác minh sau sửa ×1.16 (CVAT task 7 pp_id 185); box còn nhỏ hơn đám điểm một chút
+lo3,s03f45,p28,Car,2,P3,Y,E6,nang,box,N,box ngẫu nhiên seed 36 (CVAT task 8 pp_id 241); cách tâm 1.4 m; box vẽ lên chính xe ego - không phải vật cần gán
+lo3,s01f33,p15,Car,2,P3,Y,E4,nang,box,N,box ngẫu nhiên seed 36 (CVAT task 8 pp_id 45); cách xe 17.7 m; vật không phải Car - chưa xác định class đúng
+lo3,s01f33,p6,Cyclist,2,P3,Y,E4,nang,box,N,box ngẫu nhiên seed 36 (CVAT task 8 pp_id 882); cách xe 35.5 m; vật không phải Cyclist - chưa xác định class đúng
+lo2,s05f28,p18,Cyclist,3,P3,Y,OK,,box,N,vòng 3 lô không sửa: box ngẫu nhiên seed 36 (mẫu 5 box; 3 box đầu dành cho vòng 2); CVAT task 9 object 129; cách xe 42.8 m
+lo2,s05f28,p16,Car,3,P3,Y,OK,,box,N,vòng 3 lô không sửa: box ngẫu nhiên seed 36 (mẫu 5 box; 3 box đầu dành cho vòng 2); CVAT task 9 object 127; cách xe 39.6 m
