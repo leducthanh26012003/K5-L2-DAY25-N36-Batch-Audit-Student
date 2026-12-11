@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo3,box,all,sua_tay_cvat,task 8 job 7,"P2 sửa tay từng box trong CVAT: xóa 112, sửa 27, thêm 10, giữ 44",149,183 box pre-label,82 box sau sửa (chi_phi_sua 57.1/81),
