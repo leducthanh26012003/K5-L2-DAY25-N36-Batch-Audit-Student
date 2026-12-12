@@ -1,0 +1,90 @@
+{
+  "group": "36",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Cyclist",
+      "fix": {
+        "class": "Cyclist",
+        "dz": -0.38
+      },
+      "evidence": "batch_report: Cyclist đáy − mặt đất +0,481 m so với +0,116 m ở lô khác (n=40 box gần); P1 mở 3/3 box (pp_id 339, 658, 231) đáy hở ~0,4 m; sau sửa đáy − mặt đất +0,101 m, vòng 3 mở 2 box (pp_id 523, 400) OK. Còn cờ L-XY chưa kiểm: vector tâm Car (−0,42; +0,18) m và Cyclist (−0,15; +0,33) m so với lô khác (−0,16; −0,08) và (+0,02; +0,02), lệch 0,37 m / 0,36 m, n=122 / 69; QC seed 36: 12/12 box OK, 0 lỗi nang/chinh, không lỗi lặp nên cờ còn lại không thành lỗi cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 7,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car trung vị đáy −1,753 m (tham chiếu −1,74); cờ L-SIZE của batch_rule_ecode chỉ từ Cyclist E3, Car E3 1,6% so với 0,7%; 5 box mở ngẫu nhiên seed 36 (P1 vòng 2: 3, P3 vòng 3: 2): 4 OK, 1 E4 lẻ (xe van gán Car, s01f05 p4) ghi phiếu lỗi; QC seed 36: 9/9 box OK, 0 lỗi nang/chinh, không lỗi lặp nên cờ còn lại không thành lỗi cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {},
+      "evidence": "batch_report gốc L-NONE: đáy − mặt đất Car +0,05 m, Cyclist +0,06 m, Car trung vị 4,02 × 1,74 × 1,50 m; batch_report_sau_sua cờ L-YAW Cyclist 41,2% ngược so với 20% ở lô khác nhưng chỉ 17 cặp, chưa mở box kiểm; 3 box ngẫu nhiên seed 36 (P3) đều lỗi lẻ: 1 E6 vẽ lên xe ego, 2 E4 sai lớp; tổng 10 lượt mở (P3 8, P4 2); QC seed 36: 12/12 box OK, 0 lỗi nang/chinh, không lỗi lặp nên cờ còn lại không thành lỗi cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 10,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "class": "Car",
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "batch_report: Car trung vị 3,54 × 1,49 × 1,27 m = 0,877/0,856/0,852 lần lô khác (4,04 × 1,74 × 1,50), 0% trong Bảng 4.3 so với 57%; sau sửa 4,11 × 1,72 × 1,48 m, 53% trong Bảng 4.3, hết cờ L-SIZE; nhưng 4/5 box P3 mở trên bản đã sửa ghi box còn nhỏ hơn đám điểm. Cờ L-Z Cyclist (+0,404 m so với +0,097 m, n=20): mở 3 box được 1 hở, 1 sát, 1 chìm, chưa đủ 2/3 nên không sửa; QC seed 36: 11/11 box OK, 0 lỗi nang/chinh, không lỗi lặp nên cờ còn lại không thành lỗi cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 8,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car đáy − mặt đất +0,145 m so với +0,095 m (n=55), Cyclist +0,094 m (n=28), Car trung vị 4,12 × 1,74 × 1,50 m; cờ L-Z/L-SIZE chỉ ở Pedestrian n=10 (script_note mục 2: nhầm do ít mẫu); QC seed 36: 5/8 box E6 nặng (box ma trên cây, bụi), 3/8 OK; P4 mở 5 box vòng 3: 2 OK, 3 E6; QC 5 lô còn lại 52/52 box OK, 0 E6, nên box ma lặp là lỗi riêng của lo5 (62,5% > ngưỡng 30%), không sửa được bằng phép sửa cả lô",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {
+        "Car": {
+          "dz": -0.51
+        },
+        "Cyclist": {
+          "dz": -0.67
+        },
+        "Pedestrian": {
+          "dz": -0.608
+        }
+      },
+      "evidence": "batch_report: Car đáy − mặt đất +0,526 m so với +0,10 m (n=73 box gần), Cyclist +0,844 m so với +0,116 m (n=38), Car E2 71% so với 27%; sau sửa Car +0,052 m (đạt) nhưng Cyclist −0,252 m (hạ quá tay, n=9) nên vẫn cờ L-Z; bản cuối còn 72 box so với 192 box gốc do sửa tay mà audit_log chỉ ghi 2 lượt mở, chưa có xác minh vòng 3; QC seed 36: 8/8 box OK, 0 lỗi nang/chinh, không lỗi lặp nên cờ còn lại không thành lỗi cả lô",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 2,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

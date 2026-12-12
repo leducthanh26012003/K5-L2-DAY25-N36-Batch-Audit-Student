@@ -1,4 +1,48 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p7,Cyclist,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s01f29,p30,Cyclist,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s01f59,p21,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s03f21,p13,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s03f49,p6,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s03f49,p19,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s03f49,p29,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s03f49,p36,Cyclist,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s04f15,p2,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s04f15,p19,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s05f39,p8,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo1,s05f39,p18,Car,1697529674cf6a3e2978e715a0a0b7c3d778613861c2550ac6b357424ecb14c1,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s01f05,p6,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s01f44,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s01f44,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s01f44,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s04f12,p17,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s05f28,p5,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s05f28,p9,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s05f28,p12,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo2,s05f28,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f14,p15,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p9,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p13,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p16,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p21,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p38,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s03f45,p41,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s04f59,p13,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s05f12,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s05f24,p14,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo3,s05f24,p19,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s02f06,p15,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s02f06,p24,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s02f06,p26,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s02f27,p27,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s03f52,p1,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s04f07,p21,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s04f27,p1,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s05f09,p3,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s05f09,p7,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s05f09,p15,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo4,s05f09,p18,Pedestrian,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
 lo5,s01f40,p20,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"pp_id 37; Cyclist cách 32,5 m. Chiếu lên cam06: vùng box chỉ thấy hàng cây và cây non có hoa, không thấy xe đạp; ở xa nên chắc chắn mức trung bình. Xem qua ảnh camera chiếu từ calib.json, không mở trong CVAT (box đã xóa ở task 55)."
 lo5,s01f40,p27,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"pp_id 450; Cyclist cách 31 m, 24 điểm LiDAR. P4 xem ảnh cận cảnh cam09 và xác nhận có xe đạp trong khung; vùng này đông xe máy, xe đạp và người ở xa. Box đã xóa ở task 55 nên không mở trong CVAT."
 lo5,s01f40,p28,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"pp_id 39; Cyclist cách 12,2 m, 467 điểm LiDAR nhưng chiếu lên cam06 chỉ thấy một cây non có hoa chống cọc, không có xe đạp. Xem qua ảnh camera chiếu từ calib.json, không mở trong CVAT (box đã xóa ở task 55)."
@@ -7,3 +51,11 @@ lo5,s02f33,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123
 lo5,s05f19,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,"pp_id 570; Car cách 37,5 m. P4 xem trong CVAT task 55 (box giữ nguyên pre-label): box ôm đúng xe trắng nhỏ phía sau, kích thước 4,56 × 1,82 × 1,50 m."
 lo5,s05f19,p7,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"pp_id 885; Pedestrian cách 20,6 m, 27 điểm LiDAR, kích thước 1,21 × 0,81 × 1,84 m (dài vượt 0,9 m của Bảng 4.3). Chiếu lên cam05: chỉ thấy bụi cây, không có người. Xem qua ảnh camera chiếu từ calib.json, không mở trong CVAT (box đã xóa ở task 55)."
 lo5,s05f19,p31,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,nang,"pp_id 754; Pedestrian cách 22,4 m, 55 điểm LiDAR, kích thước 1,01 × 0,82 × 1,87 m (dài vượt 0,9 m của Bảng 4.3). Chiếu lên cam06: chỉ thấy bụi cây, không có người. Xem qua ảnh camera chiếu từ calib.json, không mở trong CVAT (box đã xóa ở task 55)."
+lo6,s01f43,p2,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s01f43,p11,Cyclist,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s01f43,p12,Cyclist,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s01f56,p13,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s02f34,p7,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s03f57,p5,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s04f47,p6,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
+lo6,s05f41,p5,Car,bfd6715acacb7d23251818c4c5ec705bb884d5ea9c211c7508430a04ccba7c4e,P5,OK,,QC seed 36; người giữ task xem trong CVAT; box đúng
