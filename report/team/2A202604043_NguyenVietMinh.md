@@ -44,7 +44,7 @@ Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chi�
 
 ## Dùng AI
 
-Dùng Claude Code trên máy để viết và chạy `batch_checks.py`, chạy `fix_lot.py`, tạo task CVAT, rút box cần mở và ghi nhật ký. Chỉ đưa số liệu nhãn và chỉ số tổng hợp (kích thước, đáy − mặt đất, số điểm trong box), không đưa ảnh camera hay point cloud ra ngoài. Mọi kết quả mở box do tôi tự xem trong CVAT rồi báo lại; gợi ý của script được kiểm bằng box mở: 3 box Cyclist lo4 đã bác bỏ một cảnh báo của script. Phần chữ của báo cáo này, kể cả exit ticket, do Claude soạn theo các lựa chọn và quan sát của tôi; tôi đã đọc lại.
+Claude Code hỗ trợ viết script, chạy lệnh và soạn chữ báo cáo. Tôi chỉ đưa số liệu nhãn, không đưa ảnh hay point cloud. Mọi box đều do tôi tự xem trong CVAT.
 
 ## Exit ticket
 
