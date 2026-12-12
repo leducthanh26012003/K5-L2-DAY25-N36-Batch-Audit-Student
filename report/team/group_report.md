@@ -58,4 +58,12 @@ Chi tiết ở [model_defect_report.md](../../ket-qua/model_defect_report.md) v�
 
 ## 4. Kết luận sau phản biện và điều nhóm bỏ sót
 
-*(điền sau T7–T8: đáp án của Coach, quyết định giữ hay đổi kèm số liệu, có `verdict_revised.json` hay không)*
+- **Phản biện:** nhóm không thuyết trình và không có lượt phản biện T8. Nhóm chưa nhận đáp án lỗi thật của từng lô, nên mục này chưa đối chiếu được lô nào chẩn đoán đúng hay sai.
+- **Quyết định:** giữ nguyên `diagnosis.json` ở tag `lock-d25` (5 Release, 1 Rework), không có `verdict_revised.json`.
+- **Điều nhóm có thể đã bỏ sót** (tự rà trước khi có đáp án, theo số liệu trong repo):
+  - **lo1 · cờ L-XY chưa kiểm.** Tâm box lệch 0,37 m (Car) và 0,36 m (Cyclist) so với các lô khác, cùng một hướng, trong cả `batch_report.json` lẫn `batch_report_sau_sua.json`. Không có box nào được mở để kiểm cờ này. QC 12/12 OK, nhưng QC không đo độ lệch tâm.
+  - **lo3 · ghi `L-YAW` dù 0 box mở xác nhận.** Cờ chỉ có trong báo cáo sau sửa: 41,2% Cyclist ngược đầu so với 20% ở lô khác, trên 17 cặp. Mục 4 của kế hoạch đòi ≥ 2/3 box mở xác nhận, và `script_note.md` đã xếp cờ này vào cảnh báo nhầm. Nếu lo3 không có lỗi cả lô, mã này làm lô mất điểm chẩn đoán.
+  - **lo5 · mã `L-NONE` nhưng quyết định Rework.** Box ma lặp trên 5/8 box QC, chỉ ở lo5 (5 lô còn lại 0/52). Một lỗi lặp chỉ có ở một lô gần với `L-OTHER` hơn `L-NONE`. Nguyên nhân gốc ghi `model`, nhưng README chỉ coi là lỗi model khi các lô khác cùng model cũng lệch như vậy.
+  - **lo6 · chưa xác minh sau sửa.** Cyclist còn đáy − mặt đất −0,252 m (chỉ 9 box) và chưa có 2 box xác minh vòng 3. Bản cuối là bản sửa tay, còn 72/192 box, nhưng nhật ký chỉ có 2 lượt mở.
+  - **Script không kiểm class.** Trong box mở ngẫu nhiên có 2/3 box lo3 và 1/3 box lo2 sai class (E4). Lỗi này chỉ bắt được khi mở box.
+- **Khi có đáp án:** đối chiếu từng lô, ghi quyết định giữ hay đổi kèm số liệu. Nếu đổi thì thêm `ket-qua/verdict_revised.json`, và với Hold hoặc Rework phải điền `root_cause`.

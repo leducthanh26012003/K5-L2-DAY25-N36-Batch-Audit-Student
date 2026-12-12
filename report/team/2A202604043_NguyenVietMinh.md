@@ -35,7 +35,12 @@
 | Một cảnh báo của script mà tôi cho là nhầm | `L-Z` Cyclist lo4 (+0,40 m trên 20 box gần) | 3 box lệch nhất ở 3 frame: `pp_id` 647 script +0,83 m nhưng đáy sát mặt đất; 817 đáy hở rõ; 554 script +0,61 m nhưng đáy chìm. Chỉ 1/3 box xác nhận | Không sửa. `ground_z` có thể lấy nhầm mặt đường thấp hơn khi người đi xe đạp đứng trên vỉa hè; ghi vào `script_note.md` |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | lo3 s01f33 p15 (`pp_id` 45) gán Car nhưng không phải Car → E4, mức `nang` | lo3 không bị script cờ nên định giữ; mở ra (rút ngẫu nhiên seed 36) thì vật không phải Car | Lỗi lẻ; ghi phiếu lỗi cho đội model, không sửa cả lô |
 
-Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: tôi đổi quyết định với Cyclist lo4. Script (bản đo trên box gần) cờ `L-Z` và gợi ý dz −0,29 m, nhưng sau khi mở 3 box chỉ 1/3 hở, 1/3 sát đất, 1/3 chìm, nên tôi không áp phép sửa; nếu áp, box 647 và 554 sẽ chìm thêm. Còn phân vân với phép sửa Car ×1,16: 4/5 box Car mở sau sửa vẫn hơi nhỏ hơn đám điểm. Tôi giữ ×1,16 vì Car lo4 sau sửa (4,11 m) đã bằng 5 lô khác (4,04 m), và Car ở cả 6 lô đều ngắn hơn Car điển hình 4,42 m (0,91 lần), nên phần còn nhỏ giống lỗi chung của model hơn là lỗi riêng của lo4. *(bổ sung "điều tôi bỏ sót" sau khi Coach công bố đáp án ở T7)*
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: tôi đổi quyết định với Cyclist lo4. Script (bản đo trên box gần) cờ `L-Z` và gợi ý dz −0,29 m, nhưng sau khi mở 3 box chỉ 1/3 hở, 1/3 sát đất, 1/3 chìm, nên tôi không áp phép sửa; nếu áp, box 647 và 554 sẽ chìm thêm. Còn phân vân với phép sửa Car ×1,16: 4/5 box Car mở sau sửa vẫn hơi nhỏ hơn đám điểm. Tôi giữ ×1,16 vì Car lo4 sau sửa (4,11 m) đã bằng 5 lô khác (4,04 m), và Car ở cả 6 lô đều ngắn hơn Car điển hình 4,42 m (0,91 lần), nên phần còn nhỏ giống lỗi chung của model hơn là lỗi riêng của lo4.
+
+Điều tôi bỏ sót: nhóm không có T7–T8 nên chưa có đáp án để đối chiếu. Khi tự rà lại, tôi thấy 3 chỗ phần script của mình có thể đã bỏ sót.
+- Bản đầu của `batch_rule_base` bỏ sót `L-Z` Cyclist lo1: tính trên mọi box chỉ ra +0,21 m, tính trên box gần mới ra +0,48 m. Tôi chỉ sửa được sau khi P1 mở box.
+- Cờ `L-XY` lo1 (lệch 0,37 m) không được mở box kiểm.
+- Script không kiểm class, nên 2/3 box ngẫu nhiên lo3 sai class (E4) chỉ lộ ra khi mở box.
 
 ## Dùng AI
 
